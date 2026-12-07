@@ -1,0 +1,7 @@
+pandas
+xform
+napari
+numpy
+skimage
+napari-3d-counter
+scipy
