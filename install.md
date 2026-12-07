@@ -1,4 +1,5 @@
 # install cmtk
+dont forget to add to path!
 # Grab the csv file
 # Make the directory structure
     ``` bash

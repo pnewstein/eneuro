@@ -33,6 +33,7 @@ from napari.layers import Points, Image
 from napari.layers.utils.string_encoding import DirectStringEncoding
 from napari.viewer import Viewer
 from napari.utils.misc import in_ipython
+import napari
 from qtpy.QtWidgets import (
     QWidget,
     QVBoxLayout,
@@ -894,3 +895,9 @@ def load_imaris(path: Path):
 
 # viewer = napari.Viewer()
 # self = find_neighbors(eg_dfs, None, viewer, ["green", "red"], "test")
+
+def launch():
+    viewer = napari.current_viewer()
+    assert viewer is not None
+    launcher = ENeuroLauncher(viewer)
+    viewer.window.add_dock_widget(viewer)
