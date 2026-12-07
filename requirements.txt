@@ -2,6 +2,6 @@ pandas
 xform
 napari
 numpy
-skimage
+scikit-image
 napari-3d-counter
 scipy
