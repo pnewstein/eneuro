@@ -452,6 +452,14 @@ class NameCelltypeDialog(QWidget):
 
 class AnnotatorWidget(QWidget):
     def __init__(self, viewer: Viewer, config: Config, marker: str, spec_name: str):
+        """
+        Start annotating
+
+        viewer: the napari viewer
+        config: the configuration file
+        marker: the marker to be annotating
+        spec_name: the name of the specimen we are annotating
+        """
         super().__init__()
         self.config = config
         self.marker = marker
@@ -598,10 +606,10 @@ class AnnotatorWidget(QWidget):
             self.peak_layer = self.viewer.layers[peaks_name]
         except KeyError:
             blured_data = ndi.gaussian_filter(layer.data, sigma=sigma)
-            peaks = peak_local_max(blured_data, 5)
+            # all points have scale 1
+            peaks = peak_local_max(blured_data, 5) * layer.scale
             self.peak_layer = self.viewer.add_points(
                 peaks,
-                scale=layer.scale,
                 translate=layer.translate,
                 visible=False,
                 name=peaks_name,
@@ -763,6 +771,7 @@ def align(
     """
     returns aligned as well as error matrix
     """
+    # TODO filter type
     atlas = Atlas.create(config)
     landmarks = atlas.df.loc[atlas.df["name"].isin(config.get_landmark_names())]
     template_path = marker_dir / "template.landmarks"
