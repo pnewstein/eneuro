@@ -28,7 +28,6 @@ import logging
 from functools import partial
 
 import pandas as pd
-from xform import CMTKtransform
 from napari.layers import Points, Image
 from napari.layers.utils.string_encoding import DirectStringEncoding
 from napari.viewer import Viewer
@@ -55,6 +54,8 @@ from napari.utils.events import Event
 from napari_3d_counter import Count3D, get_n3d_counter, CellTypeConfig
 import scipy.ndimage as ndi
 import numpy as np
+
+from ._xform import CMTKtransform
 
 logger = logging.getLogger(__name__)
 
