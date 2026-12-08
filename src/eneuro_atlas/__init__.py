@@ -93,8 +93,8 @@ class Config:
     def load(cls, path: Path | None = None):
         if path is None:
             path = Path().home() / ".local/share/eneuro-atlas/config.json"
-            if not path.exists():
-                cls.get_default().save(path)
+        if not path.exists():
+            cls.get_default().save(path)
         data_dict = json.loads(path.read_text())
         data_dict["root_dir"] = Path(data_dict["root_dir"])
         return cls(**data_dict)
